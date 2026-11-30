@@ -11,7 +11,7 @@
 
   var BASE = (typeof window.HGFB_BASE === 'string') ? window.HGFB_BASE : '';
   var IS_EN = /^en/i.test(document.documentElement.lang || '');
-  var DEFAULT_THUMB = 'assets/images/farm_main.jpg';
+  var DEFAULT_THUMB = 'assets/images/video-news-bg.jpg';
 
   function t(ko, en) { return IS_EN ? en : ko; }
 

@@ -934,6 +934,400 @@
     }
 
 
+    /* Video News Section */
+    .video-section {
+      border-top: 1px solid var(--slate-200);
+    }
+
+    .video-stage {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: 0 24px 60px -34px rgba(15, 23, 42, 0.45);
+      margin-bottom: 32px;
+    }
+
+    .video-stage-inner,
+    .video-stage-player {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      align-items: stretch;
+    }
+
+    .video-stage-media {
+      position: relative;
+      min-height: 340px;
+      background: #0B2A1B;
+      overflow: hidden;
+    }
+
+    .video-stage-media img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .video-stage-media::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(10, 54, 34, 0.78) 0%, rgba(15, 23, 42, 0.42) 58%, rgba(15, 23, 42, 0.18) 100%);
+      pointer-events: none;
+    }
+
+    .video-stage-video {
+      width: 100%;
+      height: 100%;
+      min-height: 340px;
+      display: block;
+      background: #000;
+      object-fit: contain;
+    }
+
+    .video-status-pill {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      z-index: 2;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      background: rgba(255, 255, 255, 0.16);
+      color: var(--white);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+    }
+
+    .video-play-badge {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      z-index: 2;
+      transform: translate(-50%, -50%);
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-left: 5px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--primary);
+      font-size: 24px;
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .video-play-badge--sm {
+      width: 56px;
+      height: 56px;
+      padding-left: 4px;
+      font-size: 17px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
+    }
+
+    .video-stage-info {
+      padding: 44px 42px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .video-stage-info .section-tag {
+      align-self: flex-start;
+      margin-bottom: 14px;
+      font-size: 11px;
+    }
+
+    .video-stage-info h3 {
+      font-size: 25px;
+      font-weight: 800;
+      color: var(--slate-900);
+      letter-spacing: -0.4px;
+      line-height: 1.35;
+      margin-bottom: 12px;
+    }
+
+    .video-stage-info p {
+      font-size: 13.5px;
+      color: var(--slate-600);
+      line-height: 1.75;
+    }
+
+    .video-stage-info p.video-note {
+      margin-top: 22px;
+      font-size: 12px;
+      color: var(--slate-400);
+    }
+
+    .video-plan-list {
+      list-style: none;
+      margin: 20px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .video-plan-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--slate-700);
+    }
+
+    .video-plan-list li::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald);
+      flex: none;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .video-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s;
+    }
+
+    .video-card:hover {
+      border-color: var(--primary);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .video-thumb {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #0F172A;
+      overflow: hidden;
+    }
+
+    .video-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .video-card:hover .video-thumb img {
+      transform: scale(1.03);
+    }
+
+    .video-play-btn {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .video-play-btn:hover .video-play-badge,
+    .video-play-btn:focus-visible .video-play-badge {
+      transform: translate(-50%, -50%) scale(1.07);
+    }
+
+    .video-duration {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      z-index: 2;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(15, 23, 42, 0.82);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .video-card-video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      display: block;
+      background: #000;
+      object-fit: contain;
+    }
+
+    .video-card-body {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 18px 20px 20px;
+      flex: 1;
+    }
+
+    .video-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .video-cat {
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: #ECFDF5;
+      color: #047857;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .video-date {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--slate-400);
+    }
+
+    .video-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--slate-900);
+      line-height: 1.45;
+    }
+
+    .video-desc {
+      font-size: 12.5px;
+      color: var(--slate-600);
+      line-height: 1.65;
+    }
+
+    /* 영상 등록 전 준비 슬롯 */
+    .video-card--slot {
+      border-style: dashed;
+      background: rgba(255, 255, 255, 0.6);
+      box-shadow: none;
+    }
+
+    .video-card--slot:hover {
+      transform: none;
+      border-color: #CBD5E1;
+      box-shadow: none;
+    }
+
+    .video-thumb--slot {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #12573A 0%, #0B2A1B 100%);
+    }
+
+    .video-thumb--slot .video-play-badge {
+      position: static;
+      transform: none;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #E2E8F0;
+      box-shadow: none;
+    }
+
+    .video-soon-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      background: rgba(255, 255, 255, 0.14);
+      color: #F1F5F9;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
+    .video-card--slot .video-title {
+      font-size: 14.5px;
+      color: var(--slate-700);
+    }
+
+    /* 영상 재생 모달 */
+    .video-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 3000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(5, 12, 20, 0.86);
+    }
+
+    .video-modal[hidden] {
+      display: none;
+    }
+
+    .video-modal-inner {
+      position: relative;
+      width: 100%;
+      max-width: 1040px;
+    }
+
+    .video-modal-frame {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #000;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+    }
+
+    .video-modal-frame iframe,
+    .video-modal-frame video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: #000;
+    }
+
+    .video-modal-close {
+      position: absolute;
+      top: -48px;
+      right: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--white);
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .video-modal-close:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    body.video-modal-open {
+      overflow: hidden;
+    }
+
+
     /* B2B Partnership & Contact Section */
     .contact-section {
       background: var(--slate-900);
@@ -1198,6 +1592,26 @@
     }
 
     /* Responsive */
+    @media (max-width: 1200px) {
+      .nav-container {
+        gap: 10px;
+      }
+      .nav-menu {
+        gap: 9px;
+      }
+      .nav-menu a {
+        font-size: 12.5px;
+      }
+      .btn-header-cta {
+        padding: 8px 12px;
+        font-size: 12px;
+      }
+      .lang-switch a {
+        font-size: 10px;
+        padding: 5px 7px;
+      }
+    }
+
     @media (max-width: 1024px) {
       .chain-grid {
         grid-template-columns: repeat(3, 1fr);
@@ -1210,6 +1624,21 @@
       }
       .products-grid, .infra-grid, .bio-card-grid, .news-grid {
         grid-template-columns: repeat(2, 1fr);
+      }
+      .video-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .video-stage-inner,
+      .video-stage-player {
+        grid-template-columns: 1fr;
+      }
+      .video-stage-media {
+        min-height: 0;
+        aspect-ratio: 16 / 9;
+      }
+      .video-stage-video {
+        min-height: 0;
+        aspect-ratio: 16 / 9;
       }
     }
 
@@ -1249,6 +1678,23 @@
       }
       .products-grid, .infra-grid, .bio-card-grid, .team-grid, .news-grid {
         grid-template-columns: 1fr;
+      }
+      .video-grid {
+        grid-template-columns: 1fr;
+      }
+      .video-stage-info {
+        padding: 26px 22px 30px;
+      }
+      .video-stage-info h3 {
+        font-size: 21px;
+      }
+      .video-modal {
+        padding: 16px;
+      }
+      .video-modal-close {
+        top: -44px;
+        width: 34px;
+        height: 34px;
       }
     }
   </style>
@@ -1292,6 +1738,7 @@
         <a href="#products">사업 및 제품</a>
         <a href="#team">경영진</a>
         <a href="#news">소식</a>
+        <a href="#videos">영상</a>
         <a href="#contact" class="btn-header-cta">B2B 제휴·납품 문의</a>
       </nav>
 
@@ -1819,6 +2266,93 @@
     </div>
   </section>
 
+  <!-- Video News Section -->
+  <section id="videos" class="video-section bg-light">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">VIDEO NEWS</span>
+        <h2 class="section-title">한결바이오팜 영상 소식</h2>
+        <p class="section-desc">
+          언론 보도와 계약재배·수확 현장, 제품과 유통 현장까지 한결바이오팜의 소식을 영상으로 전합니다.
+          새 영상이 등록되면 이 화면에서 바로 재생하실 수 있습니다.
+        </p>
+      </div>
+
+      <!-- 대표 영상 자리 (등록 전에는 준비 중 안내) -->
+      <div id="videoStage" class="video-stage video-stage--empty">
+        <div class="video-stage-inner">
+          <div class="video-stage-media">
+            <img src="assets/images/farm_main.jpg" alt="한결바이오팜 강내한성 양파 파종 작업 현장" decoding="async">
+            <span class="video-status-pill">COMING SOON</span>
+            <span class="video-play-badge" aria-hidden="true">&#9654;</span>
+          </div>
+          <div class="video-stage-info">
+            <span class="section-tag">영상 준비 중</span>
+            <h3>등록된 뉴스 영상 준비 중</h3>
+            <p>
+              언론·방송 보도 영상과 계약재배 현장 기록, 제품·유통 홍보 영상을 준비하고 있습니다.
+              영상이 등록되는 대로 이 자리의 대표 영상과 아래 카드에서 바로 재생됩니다.
+            </p>
+            <ul class="video-plan-list">
+              <li>언론·방송 보도 영상</li>
+              <li>계약재배·수확 현장 기록</li>
+              <li>제품·유통·바이오 홍보 영상</li>
+            </ul>
+            <p class="video-note">영상 제작·등록 문의: info@hgbiofarm.co.kr</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 영상 카드 목록 (등록 전에는 준비 슬롯으로 표시) -->
+      <div id="videoGrid" class="video-grid video-grid--empty">
+        <article class="video-card video-card--slot">
+          <div class="video-thumb video-thumb--slot">
+            <span class="video-soon-tag">COMING SOON</span>
+            <span class="video-play-badge video-play-badge--sm" aria-hidden="true">&#9654;</span>
+          </div>
+          <div class="video-card-body">
+            <div class="video-meta">
+              <span class="video-cat">언론·방송 보도</span>
+              <span class="video-date">준비 중</span>
+            </div>
+            <h4 class="video-title">방송·신문 보도 영상</h4>
+            <p class="video-desc">강원일보·한스경제 등 주요 언론 보도와 방송 인터뷰 영상이 이 자리에 표시됩니다.</p>
+          </div>
+        </article>
+
+        <article class="video-card video-card--slot">
+          <div class="video-thumb video-thumb--slot">
+            <span class="video-soon-tag">COMING SOON</span>
+            <span class="video-play-badge video-play-badge--sm" aria-hidden="true">&#9654;</span>
+          </div>
+          <div class="video-card-body">
+            <div class="video-meta">
+              <span class="video-cat">현장 기록</span>
+              <span class="video-date">준비 중</span>
+            </div>
+            <h4 class="video-title">계약재배·수확 현장 영상</h4>
+            <p class="video-desc">철원·화천 계약재배 농가의 파종과 수확 현장을 기록한 영상이 표시됩니다.</p>
+          </div>
+        </article>
+
+        <article class="video-card video-card--slot">
+          <div class="video-thumb video-thumb--slot">
+            <span class="video-soon-tag">COMING SOON</span>
+            <span class="video-play-badge video-play-badge--sm" aria-hidden="true">&#9654;</span>
+          </div>
+          <div class="video-card-body">
+            <div class="video-meta">
+              <span class="video-cat">제품·유통 홍보</span>
+              <span class="video-date">준비 중</span>
+            </div>
+            <h4 class="video-title">제품·유통·바이오 홍보 영상</h4>
+            <p class="video-desc">저온저장·선별 APC와 깐양파·가공제품, 퀘르세틴 연구 현장을 소개하는 영상이 표시됩니다.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- B2B Contact & Partnership Form Section -->
   <section id="contact" class="contact-section">
     <div class="container contact-container">
@@ -1953,6 +2487,14 @@
     </div>
   </div>
 
+  <!-- Video player modal (유튜브·직접 올린 영상 공용) -->
+  <div id="videoModal" class="video-modal" role="dialog" aria-modal="true" aria-label="동영상 재생" hidden>
+    <div class="video-modal-inner">
+      <button type="button" id="videoModalClose" class="video-modal-close" aria-label="동영상 닫기">&#10005;</button>
+      <div id="videoModalFrame" class="video-modal-frame"></div>
+    </div>
+  </div>
+
   <script>
     // Tab switching function
     function switchTab(tabId, btn) {
@@ -2077,5 +2619,10 @@
       }
     }
   </script>
+
+  <!-- 뉴스 동영상: 목록(assets/js/videos-data.js) + 렌더러(assets/js/videos.js) -->
+  <script>window.HGFB_BASE = './';</script>
+  <script src="assets/js/videos-data.js"></script>
+  <script src="assets/js/videos.js"></script>
 </body>
 </html>

@@ -4,7 +4,10 @@ Hangyeol Biofarm — Bilingual Website Package (KOR / ENG)
 폴더 구조 / Structure
   index.html            국문 메인 (Korean)   — 상단 속보 띠와 헤더 우측의 KOR | ENG 스위처
   en/index.html         영문 메인 (English)  — 이미지·폰트는 ../assets 공유
-  assets/images/        사진 2종 (최적화 이미지)
+  assets/images/        사진·OG 이미지 + 공식 로고 PNG
+                        (logo-horizontal / logo-horizontal-white / logo-symbol / logo-symbol-white /
+                         favicon-16·32·48 / apple-touch-icon)
+  favicon.ico           파비콘 (공식 로고 심볼 16·32·48 멀티사이즈)
   assets/fonts/         Inter 웹폰트 (영문, 로컬 내장)
   assets/js/videos-data.js   뉴스 동영상 목록 (여기만 고치면 됩니다)
   assets/js/videos.js        뉴스 동영상 화면 렌더러 (수정 불필요)

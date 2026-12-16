@@ -39,4 +39,17 @@
    ========================================================================== */
 
 window.HGFB_VIDEOS = [
+  {
+    type: 'file',
+    src: 'videos/hangyeol-documentary-2026.mp4',
+    thumb: 'assets/images/doc-thumb.jpg',
+    title: '[다큐멘터리] 영하 30℃의 약속 — 대한민국 양파의 내일을 심다 (3분)',
+    titleEn: '[Documentary] Promise of -30℃ — Planting Tomorrow\'s Korean Onions (3 min)',
+    desc: '한결바이오팜 공식 다큐멘터리 — 중국산 양파·기후 변화 속 대한민국 양파 산업의 현실과 강원도 철원·대관령의 강내한성 양파, 그리고 한결바이오팜이 심는 내일을 담은 3분 영상 (2026.12.15)',
+    descEn: 'Hangyeol Biofarm official documentary — a 3-minute film on the Korean onion industry, the winter-hardy onions of Cheorwon and Daegwallyeong, and the tomorrow Hangyeol Biofarm is planting (Dec 15, 2026)',
+    date: '2026.12.15',
+    duration: '3:00',
+    category: '다큐멘터리',
+    categoryEn: 'Documentary'
+  }
 ];

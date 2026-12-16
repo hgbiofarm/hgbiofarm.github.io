@@ -1710,6 +1710,279 @@
         height: 34px;
       }
     }
+
+    /* 축전(祝電) 소식 — 춘천시장 수출 수상 축하 */
+    .news-badge--award {
+      background: #FEF3C7;
+      color: #92400E;
+    }
+
+    .news-card--featured {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+      padding: 26px;
+      background: linear-gradient(180deg, #FFFCF3 0%, var(--white) 58%);
+      border-color: #F6DFB4;
+    }
+
+    .news-feature-media {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 8px;
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 14px;
+      box-shadow: 0 12px 26px -18px rgba(15, 23, 42, 0.55);
+      cursor: zoom-in;
+      overflow: hidden;
+      font: inherit;
+    }
+
+    .news-feature-media img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 9px;
+      transition: transform 0.25s ease;
+    }
+
+    .news-feature-media:hover img {
+      transform: scale(1.015);
+    }
+
+    .news-feature-media:focus-visible,
+    .news-link-button:focus-visible,
+    .doc-modal-close:focus-visible {
+      outline: 2px solid var(--emerald);
+      outline-offset: 3px;
+    }
+
+    .news-feature-zoom {
+      position: absolute;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.78);
+      color: var(--white);
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .news-feature-media:hover .news-feature-zoom,
+    .news-feature-media:focus-visible .news-feature-zoom {
+      opacity: 1;
+    }
+
+    .news-feature-body .news-title {
+      font-size: 19px;
+    }
+
+    .news-quote {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-left: 3px solid var(--amber-light);
+      background: #FFFBEB;
+      border-radius: 0 8px 8px 0;
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--slate-700);
+    }
+
+    .news-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 20px;
+      margin-top: 14px;
+    }
+
+    .news-actions .news-link,
+    .news-actions .news-source {
+      margin-top: 0;
+    }
+
+    .news-link-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0;
+      border: 0;
+      background: none;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: #059669;
+      cursor: pointer;
+    }
+
+    .news-link-button:hover {
+      color: #047857;
+      text-decoration: underline;
+    }
+
+    /* 축전 원문 확대 모달 */
+    .doc-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 3100;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 42px 20px;
+      background: rgba(5, 12, 20, 0.88);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .doc-modal[hidden] {
+      display: none;
+    }
+
+    .doc-modal-inner {
+      position: relative;
+      width: 100%;
+      max-width: 1080px;
+      margin: auto;
+    }
+
+    .doc-modal-close {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 3101;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--white);
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .doc-modal-close:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .doc-modal-body {
+      display: grid;
+      grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+      gap: 30px;
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+    }
+
+    .doc-modal-figure {
+      margin: 0;
+      padding: 10px;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+    }
+
+    .doc-modal-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    .doc-modal-text h3 {
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--slate-900);
+      letter-spacing: -0.3px;
+    }
+
+    .doc-modal-meta {
+      margin: 8px 0 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--slate-100);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--slate-400);
+    }
+
+    .doc-modal-copy p {
+      margin-bottom: 12px;
+      font-size: 14px;
+      line-height: 1.85;
+      color: var(--slate-700);
+    }
+
+    .doc-modal-sign {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--slate-100);
+      text-align: right;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.7;
+      color: var(--slate-800);
+    }
+
+    .doc-modal-actions {
+      margin-top: 18px;
+    }
+
+    .doc-modal-actions .news-link {
+      margin-top: 0;
+    }
+
+    body.doc-modal-open {
+      overflow: hidden;
+    }
+
+    @media (max-width: 1024px) {
+      .news-card--featured {
+        grid-template-columns: 250px minmax(0, 1fr);
+        gap: 22px;
+      }
+      .doc-modal-body {
+        grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+        gap: 22px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .news-card--featured {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 20px;
+      }
+      .news-feature-media img {
+        max-height: 380px;
+        object-fit: cover;
+        object-position: top center;
+      }
+      .news-feature-zoom {
+        opacity: 1;
+      }
+      .doc-modal {
+        padding: 58px 14px 24px;
+      }
+      .doc-modal-body {
+        grid-template-columns: 1fr;
+        padding: 16px;
+        gap: 18px;
+      }
+      .doc-modal-text h3 {
+        font-size: 19px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -2208,6 +2481,30 @@
       </div>
 
       <div class="news-grid">
+        <!-- News 0: 춘천시장 축전 (수출 수상 축하) -->
+        <article class="news-card news-card--featured">
+          <button type="button" class="news-feature-media" data-congratulation-open aria-label="춘천시장 축전 원문 크게 보기">
+            <img src="assets/images/chuncheon-mayor-congratulation-thumb.jpg" alt="춘천시장 육동한 명의 축전(祝電) — 제63회 무역의 날 기념 제10회 강원 수출인의 날 수상 축하" width="560" height="878" decoding="async">
+            <span class="news-feature-zoom">원문 크게 보기</span>
+          </button>
+          <div class="news-feature-body">
+            <div class="news-badge news-badge--award">축전(祝電) · 수출 수상</div>
+            <div class="news-date">2026.12.08 • 수상 / 수출</div>
+            <h4 class="news-title">춘천시장 축전 — 제10회 강원 수출인의 날 수상 축하</h4>
+            <p class="news-excerpt">
+              제63회 무역의 날을 기념하는 제10회 강원 수출인의 날을 맞아, 춘천시장 육동한 시장이 수상의 영예를 안은 춘천 기업과 임직원 여러분께 축전을 보내 왔습니다. 첫 수출의 기쁨부터 더 넓은 시장에서 거둔 성과까지, 제품의 품질을 높이고 해외 판로를 열어 온 노력을 직접 격려하며, 해외 판로 개척과 수출에 필요한 지원을 춘천시가 꾸준히 챙기겼다는 뜻을 전했습니다.
+            </p>
+            <blockquote class="news-quote">
+              “새해에도 수출 현장에서 반가운 소식이 이어지기를 바라며, 임직원 여러분과 가정에 건강과 행복이 함께하기를 기원합니다.”
+            </blockquote>
+            <div class="news-actions">
+              <button type="button" class="news-link-button" data-congratulation-open>축전 전문 보기 ➔</button>
+              <a href="assets/docs/chuncheon-mayor-congratulation.pdf" target="_blank" rel="noopener" class="news-link">원본 PDF 열기 ➔</a>
+              <span class="news-source">출처: 춘천시장 육동한 · 2026.12.08</span>
+            </div>
+          </div>
+        </article>
+
         <!-- News 1: 강원일보 지면 보도 -->
         <div class="news-card">
           <div class="news-badge">강원일보 지면 7면</div>
@@ -2631,6 +2928,74 @@
         menu.style.boxShadow = '0 10px 15px rgba(0,0,0,0.1)';
       }
     }
+  </script>
+
+  <!-- 축전(祝電) 원문 확대 모달 -->
+  <div id="congratulationModal" class="doc-modal" role="dialog" aria-modal="true" aria-labelledby="congratulationTitle" hidden>
+    <button type="button" class="doc-modal-close" data-congratulation-close aria-label="축전 닫기">&#10005;</button>
+    <div class="doc-modal-inner">
+      <div class="doc-modal-body">
+        <figure class="doc-modal-figure">
+          <img src="assets/images/chuncheon-mayor-congratulation.jpg" alt="춘천시장 육동한 명의 축전(祝電) 원문 — 제63회 무역의 날 기념 제10회 강원 수출인의 날 수상 축하" width="1040" height="1630" decoding="async">
+        </figure>
+        <div class="doc-modal-text">
+          <span class="section-tag">CONGRATULATORY MESSAGE</span>
+          <h3 id="congratulationTitle">축전(祝電)</h3>
+          <p class="doc-modal-meta">제63회 무역의 날 기념 제10회 강원 수출인의 날 수상 축하 · 2026.12.08 · 춘천시장 육동한</p>
+          <div class="doc-modal-copy">
+            <p>제63회 무역의 날을 기념하는 제10회 강원 수출인의 날을 맞아, 수상의 영예를 안으신 춘천 기업 대표님과 임직원 여러분께 진심으로 축하의 마음을 전합니다.</p>
+            <p>첫 수출의 기쁨부터 더 넓은 시장에서 거둔 성과까지, 그 바탕에는 제품의 품질을 높이고 해외 판로를 열어 온 여러분의 노력이 있었습니다.</p>
+            <p>올 한 해 춘천 기업의 기술과 제품을 세계에 알리는 데 힘써 주신 여러분께 진심으로 감사드립니다.</p>
+            <p>춘천시도 여러분이 새 시장에서 고객을 만나고 거래를 이어 갈 수 있도록, 해외 판로 개척과 수출에 필요한 지원을 꾸준히 챙기겠습니다.</p>
+            <p>새해에도 수출 현장에서 반가운 소식이 이어지기를 바라며, 임직원 여러분과 가정에 건강과 행복이 함께하기를 기원합니다. 감사합니다.</p>
+          </div>
+          <p class="doc-modal-sign">2026년 12월 8일<br>춘천시장 육동한</p>
+          <p class="doc-modal-actions"><a href="assets/docs/chuncheon-mayor-congratulation.pdf" target="_blank" rel="noopener" class="news-link">축전 원본 PDF 내려받기 ➔</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 축전(祝電) 원문 확대 모달
+    (function () {
+      var modal = document.getElementById('congratulationModal');
+      if (!modal) return;
+      var lastTrigger = null;
+
+      function openModal(trigger) {
+        lastTrigger = trigger || null;
+        modal.hidden = false;
+        document.body.classList.add('doc-modal-open');
+        var closeBtn = modal.querySelector('.doc-modal-close');
+        if (closeBtn) closeBtn.focus();
+      }
+
+      function closeModalDoc() {
+        modal.hidden = true;
+        document.body.classList.remove('doc-modal-open');
+        if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
+      }
+
+      document.querySelectorAll('[data-congratulation-open]').forEach(function (el) {
+        el.addEventListener('click', function (e) {
+          e.preventDefault();
+          openModal(el);
+        });
+      });
+
+      modal.querySelectorAll('[data-congratulation-close]').forEach(function (el) {
+        el.addEventListener('click', closeModalDoc);
+      });
+
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeModalDoc();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !modal.hidden) closeModalDoc();
+      });
+    })();
   </script>
 
   <!-- 뉴스 동영상: 목록(assets/js/videos-data.js) + 렌더러(assets/js/videos.js) -->

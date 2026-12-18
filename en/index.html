@@ -2100,6 +2100,182 @@
         font-size: 19px;
       }
     }
+
+    /* Special Award at the 10th Gangwon Exporters' Day */
+    .news-card--award {
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 28px;
+    }
+
+    .award-media {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .award-thumbs {
+      display: grid;
+      grid-template-columns: 2.443fr 1.303fr 0.686fr;
+      gap: 8px;
+    }
+
+    .award-thumb {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 2px solid transparent;
+      border-radius: 9px;
+      background: var(--slate-100);
+      overflow: hidden;
+      cursor: zoom-in;
+      font: inherit;
+      transition: border-color 0.2s ease;
+    }
+
+    .award-thumb img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .award-thumb--wide { aspect-ratio: 1600 / 655; }
+    .award-thumb--list { aspect-ratio: 1200 / 921; }
+    .award-thumb--poster { aspect-ratio: 900 / 1312; }
+
+    .award-thumb--poster img,
+    .award-thumb:last-child img {
+      object-position: top center;
+    }
+
+    .award-thumb:hover {
+      border-color: var(--primary);
+    }
+
+    .award-thumb:focus-visible {
+      outline: 2px solid var(--emerald);
+      outline-offset: 3px;
+    }
+
+    .award-info {
+      display: grid;
+      gap: 5px;
+      margin: 14px 0 0;
+      padding: 12px 14px;
+      background: #FFFBEB;
+      border: 1px solid #F6DFB4;
+      border-radius: 10px;
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--slate-700);
+    }
+
+    .award-info > div {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 10px;
+    }
+
+    .award-info dt {
+      min-width: 34px;
+      font-weight: 700;
+      color: #92400E;
+    }
+
+    .award-info dd {
+      margin: 0;
+    }
+
+    /* Award story modal (photo gallery) */
+    .award-modal-body {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .award-gallery {
+      margin: 0;
+      min-width: 0;
+    }
+
+    .award-gallery-main {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 220px;
+      background: #0B1220;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .award-gallery-main img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 62vh;
+      object-fit: contain;
+    }
+
+    .award-gallery-cap {
+      margin: 10px 2px 0;
+      min-height: 3.2em;
+      font-size: 11.5px;
+      line-height: 1.6;
+      color: var(--slate-600);
+    }
+
+    .award-gallery-thumbs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .award-gallery-thumbs .award-thumb {
+      aspect-ratio: 4 / 3;
+      cursor: pointer;
+    }
+
+    .award-gallery-thumbs .award-thumb.is-active {
+      border-color: var(--emerald);
+    }
+
+    .award-modal-body .doc-modal-text h3 {
+      margin-top: 8px;
+    }
+
+    @media (max-width: 1024px) {
+      .news-card--award {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        gap: 22px;
+      }
+      .award-modal-body {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        gap: 22px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .news-card--award {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .award-modal-body {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+      .award-gallery-main {
+        min-height: 0;
+      }
+      .award-gallery-main img {
+        max-height: 52vh;
+      }
+      .award-gallery-thumbs .award-thumb {
+        aspect-ratio: 1 / 1;
+      }
+    }
   </style>
 </head>
 <body>
@@ -2617,6 +2793,49 @@
       </div>
 
       <div class="news-grid">
+        <!-- Featured News: Special Award at the 10th Gangwon Exporters' Day (2026.12.18) -->
+        <article id="award-2026" class="news-card news-card--featured news-card--award">
+          <div class="award-media">
+            <button type="button" class="news-feature-media award-hero" data-award-open data-award-slide="0" aria-label="View the award ceremony photos from the 10th Gangwon Exporters' Day">
+              <img src="../assets/images/gangwon-exporters-day-2026-stage.jpg" alt="Award recipients pose for a commemorative photo on stage at the 10th Gangwon Exporters' Day ceremony" width="1600" height="655" decoding="async">
+              <span class="news-feature-zoom">View photos</span>
+            </button>
+            <div class="award-thumbs" aria-label="More award ceremony photos">
+              <button type="button" class="award-thumb award-thumb--wide" data-award-open data-award-slide="1" aria-label="View the wide stage photo">
+                <img src="../assets/images/gangwon-exporters-day-2026-stage-wide-thumb.jpg" alt="Wide view of the 10th Gangwon Exporters' Day award stage" width="640" height="262" loading="lazy" decoding="async">
+              </button>
+              <button type="button" class="award-thumb award-thumb--list" data-award-open data-award-slide="2" aria-label="View the awards list">
+                <img src="../assets/images/gangwon-exporters-day-2026-award-list-thumb.jpg" alt="Awards list of the 10th Gangwon Exporters' Day Gangwon Export Grand Prize &mdash; No. 11 Special Award, Hangyeol Biofarm Co., Ltd." width="480" height="368" loading="lazy" decoding="async">
+              </button>
+              <button type="button" class="award-thumb award-thumb--poster" data-award-open data-award-slide="3" aria-label="View the event poster">
+                <img src="../assets/images/gangwon-exporters-day-2026-poster-thumb.jpg" alt="Event poster of the 10th Gangwon Exporters' Day &mdash; December 18, 2026 (Fri) 14:00, Saint Hall, 3F, Chuncheon Sky Convention" width="320" height="467" loading="lazy" decoding="async">
+              </button>
+            </div>
+          </div>
+          <div class="news-feature-body">
+            <div class="news-badge news-badge--award">Special Award &middot; Gangwon Export Grand Prize</div>
+            <div class="news-date">2026.12.18 &bull; Award / Exports</div>
+            <h4 class="news-title">Special Award at the 10th Gangwon Exporters' Day</h4>
+            <p class="news-excerpt">
+              Hangyeol Biofarm Co., Ltd., an agricultural corporation, received the Special Award in the Gangwon Export
+              Grand Prize category at the 10th Gangwon Exporters' Day, held to mark the 63rd Trade Day. Organized by
+              Gangwon State and the Korea International Trade Association (KITA) Gangwon Regional Headquarters, the
+              ceremony honored Gangwon companies that achieved results in opening overseas markets and expanding
+              exports over the past year.
+            </p>
+            <dl class="award-info">
+              <div><dt>Event</dt><dd>10th Gangwon Exporters' Day, marking the 63rd Trade Day</dd></div>
+              <div><dt>Date</dt><dd>December 18, 2026 (Fri), 14:00</dd></div>
+              <div><dt>Venue</dt><dd>Saint Hall, 3F, Chuncheon Sky Convention</dd></div>
+              <div><dt>Host</dt><dd>Gangwon State &middot; KITA Gangwon Regional Headquarters</dd></div>
+            </dl>
+            <div class="news-actions">
+              <button type="button" class="news-link-button" data-award-open data-award-slide="0">View photos and awards list &rarr;</button>
+              <span class="news-source">Source: Hangyeol Biofarm &middot; 2026.12.18</span>
+            </div>
+          </div>
+        </article>
+
         <!-- News 0: Chuncheon Mayor's congratulatory message -->
         <article class="news-card news-card--featured">
           <button type="button" class="news-feature-media" data-congratulation-open aria-label="View the full congratulatory message from the Mayor of Chuncheon">
@@ -2959,6 +3178,133 @@
       <div id="videoModalFrame" class="video-modal-frame"></div>
     </div>
   </div>
+
+  <!-- Special Award at the 10th Gangwon Exporters' Day — ceremony photo gallery and story modal -->
+  <div id="awardModal" class="doc-modal" role="dialog" aria-modal="true" aria-labelledby="awardModalTitle" hidden>
+    <button type="button" class="doc-modal-close" data-award-close aria-label="Close the award story">&#10005;</button>
+    <div class="doc-modal-inner">
+      <div class="doc-modal-body award-modal-body">
+        <div class="award-gallery">
+          <div class="award-gallery-main">
+            <img id="awardGalleryImage" src="../assets/images/gangwon-exporters-day-2026-stage.jpg" alt="Award recipients pose for a commemorative photo on stage at the 10th Gangwon Exporters' Day ceremony" width="1600" height="655" decoding="async">
+          </div>
+          <p class="award-gallery-cap" id="awardGalleryCaption">Award recipients pose for a commemorative photo on stage at the 10th Gangwon Exporters' Day ceremony, held on December 18, 2026 at the Saint Hall (3F), Chuncheon Sky Convention.</p>
+          <div class="award-gallery-thumbs" role="group" aria-label="Choose an award ceremony photo">
+            <button type="button" class="award-thumb is-active" data-award-slide="0"
+              data-full="../assets/images/gangwon-exporters-day-2026-stage.jpg"
+              data-alt="Award recipients pose for a commemorative photo on stage at the 10th Gangwon Exporters' Day ceremony"
+              data-caption="Award recipients pose for a commemorative photo on stage at the 10th Gangwon Exporters' Day ceremony, held on December 18, 2026 at the Saint Hall (3F), Chuncheon Sky Convention."
+              aria-label="View the stage commemorative photo" aria-pressed="true">
+              <img src="../assets/images/gangwon-exporters-day-2026-stage-thumb.jpg" alt="" width="640" height="262" loading="lazy" decoding="async">
+            </button>
+            <button type="button" class="award-thumb" data-award-slide="1"
+              data-full="../assets/images/gangwon-exporters-day-2026-stage-wide.jpg"
+              data-alt="Wide view of the 10th Gangwon Exporters' Day award stage"
+              data-caption="A wider view of the same award ceremony on stage, with the event banner for the 10th Gangwon Exporters' Day behind the recipients."
+              aria-label="View the wide stage photo" aria-pressed="false">
+              <img src="../assets/images/gangwon-exporters-day-2026-stage-wide-thumb.jpg" alt="" width="640" height="262" loading="lazy" decoding="async">
+            </button>
+            <button type="button" class="award-thumb" data-award-slide="2"
+              data-full="../assets/images/gangwon-exporters-day-2026-award-list.jpg"
+              data-alt="Awards list of the 10th Gangwon Exporters' Day Gangwon Export Grand Prize &mdash; No. 11 Special Award, Hangyeol Biofarm Co., Ltd."
+              data-caption="The awards list of the 10th Gangwon Exporters' Day Gangwon Export Grand Prize. Hangyeol Biofarm appears at No. 11 in the Special Award category."
+              aria-label="View the awards list" aria-pressed="false">
+              <img src="../assets/images/gangwon-exporters-day-2026-award-list-thumb.jpg" alt="" width="480" height="368" loading="lazy" decoding="async">
+            </button>
+            <button type="button" class="award-thumb" data-award-slide="3"
+              data-full="../assets/images/gangwon-exporters-day-2026-poster.jpg"
+              data-alt="Event poster of the 10th Gangwon Exporters' Day &mdash; December 18, 2026 (Fri) 14:00, Saint Hall, 3F, Chuncheon Sky Convention"
+              data-caption="The event poster for the 10th Gangwon Exporters' Day: December 18, 2026 (Fri) 14:00, Saint Hall, 3F, Chuncheon Sky Convention."
+              aria-label="View the event poster" aria-pressed="false">
+              <img src="../assets/images/gangwon-exporters-day-2026-poster-thumb.jpg" alt="" width="320" height="467" loading="lazy" decoding="async">
+            </button>
+          </div>
+        </div>
+        <div class="doc-modal-text">
+          <span class="section-tag">AWARD &middot; GANGWON EXPORTERS&rsquo; DAY</span>
+          <h3 id="awardModalTitle">Special Award at the 10th Gangwon Exporters' Day</h3>
+          <p class="doc-modal-meta">10th Gangwon Exporters' Day marking the 63rd Trade Day &middot; December 18, 2026, 14:00 &middot; Saint Hall, 3F, Chuncheon Sky Convention</p>
+          <div class="doc-modal-copy">
+            <p>Hangyeol Biofarm Co., Ltd., an agricultural corporation, received the Special Award in the Gangwon Export Grand Prize category at the 10th Gangwon Exporters' Day, held on December 18, 2026 at 14:00 at the Saint Hall (3F), Chuncheon Sky Convention, to mark the 63rd Trade Day.</p>
+            <p>The ceremony was organized by Gangwon State and the Korea International Trade Association (KITA) Gangwon Regional Headquarters to honor Gangwon companies that achieved notable results in developing overseas markets and expanding exports during the year. The Gangwon Export Grand Prize named one Grand Prize winner, five Excellence Award winners and five Special Award winners; Hangyeol Biofarm appears at No. 11 on the awards list as a Special Award recipient.</p>
+            <p>Hangyeol Biofarm develops its sixth-industry local food-tech business based on Korean winter-hardy onion seed that withstands -30&deg;C, and has grown together with contract-farming households in Gangwon, including seed exports to Kyrgyzstan (402 kg, USD 150,200) and Poland (USD 14,000).</p>
+            <p>Hangyeol Biofarm will continue working to strengthen the export competitiveness of Gangwon agriculture and to grow sustainably together with local farms.</p>
+          </div>
+          <p class="doc-modal-sign">December 18, 2026<br>Hangyeol Biofarm Co., Ltd.</p>
+          <p class="doc-modal-actions"><button type="button" class="news-link-button" data-award-close>Close</button></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Special Award at the 10th Gangwon Exporters' Day — ceremony photo gallery and story modal
+    (function () {
+      var modal = document.getElementById('awardModal');
+      if (!modal) return;
+      var mainImg = document.getElementById('awardGalleryImage');
+      var caption = document.getElementById('awardGalleryCaption');
+      var thumbs = Array.prototype.slice.call(modal.querySelectorAll('[data-award-slide]'));
+      var lastTrigger = null;
+
+      function show(slide) {
+        var target = null;
+        thumbs.forEach(function (t) {
+          if (t.getAttribute('data-award-slide') === String(slide)) target = t;
+        });
+        if (!target) target = thumbs[0];
+        if (!target || !mainImg) return;
+        mainImg.src = target.getAttribute('data-full');
+        mainImg.alt = target.getAttribute('data-alt') || '';
+        if (caption) caption.textContent = target.getAttribute('data-caption') || '';
+        thumbs.forEach(function (t) {
+          var on = t === target;
+          t.classList.toggle('is-active', on);
+          t.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+      }
+
+      function openModal(trigger, slide) {
+        lastTrigger = trigger || null;
+        show(slide || 0);
+        modal.hidden = false;
+        document.body.classList.add('doc-modal-open');
+        var closeBtn = modal.querySelector('.doc-modal-close');
+        if (closeBtn) closeBtn.focus();
+      }
+
+      function closeModalAward() {
+        modal.hidden = true;
+        document.body.classList.remove('doc-modal-open');
+        if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
+      }
+
+      document.querySelectorAll('[data-award-open]').forEach(function (el) {
+        el.addEventListener('click', function (e) {
+          e.preventDefault();
+          openModal(el, el.getAttribute('data-award-slide') || 0);
+        });
+      });
+
+      thumbs.forEach(function (t) {
+        t.addEventListener('click', function () {
+          show(t.getAttribute('data-award-slide'));
+        });
+      });
+
+      modal.querySelectorAll('[data-award-close]').forEach(function (el) {
+        el.addEventListener('click', closeModalAward);
+      });
+
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeModalAward();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !modal.hidden) closeModalAward();
+      });
+    })();
+  </script>
 
   <!-- Full-text modal for the congratulatory message -->
   <div id="congratulationModal" class="doc-modal" role="dialog" aria-modal="true" aria-labelledby="congratulationTitle" hidden>

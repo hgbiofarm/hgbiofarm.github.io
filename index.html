@@ -1983,6 +1983,182 @@
         font-size: 19px;
       }
     }
+
+    /* 강원 수출인의 날 특별상 수상 소식 */
+    .news-card--award {
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 28px;
+    }
+
+    .award-media {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .award-thumbs {
+      display: grid;
+      grid-template-columns: 2.443fr 1.303fr 0.686fr;
+      gap: 8px;
+    }
+
+    .award-thumb {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 2px solid transparent;
+      border-radius: 9px;
+      background: var(--slate-100);
+      overflow: hidden;
+      cursor: zoom-in;
+      font: inherit;
+      transition: border-color 0.2s ease;
+    }
+
+    .award-thumb img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .award-thumb--wide { aspect-ratio: 1600 / 655; }
+    .award-thumb--list { aspect-ratio: 1200 / 921; }
+    .award-thumb--poster { aspect-ratio: 900 / 1312; }
+
+    .award-thumb--poster img,
+    .award-thumb:last-child img {
+      object-position: top center;
+    }
+
+    .award-thumb:hover {
+      border-color: var(--primary);
+    }
+
+    .award-thumb:focus-visible {
+      outline: 2px solid var(--emerald);
+      outline-offset: 3px;
+    }
+
+    .award-info {
+      display: grid;
+      gap: 5px;
+      margin: 14px 0 0;
+      padding: 12px 14px;
+      background: #FFFBEB;
+      border: 1px solid #F6DFB4;
+      border-radius: 10px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--slate-700);
+    }
+
+    .award-info > div {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 10px;
+    }
+
+    .award-info dt {
+      min-width: 38px;
+      font-weight: 700;
+      color: #92400E;
+    }
+
+    .award-info dd {
+      margin: 0;
+    }
+
+    /* 수상 소식 상세 모달 (사진 갤러리) */
+    .award-modal-body {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .award-gallery {
+      margin: 0;
+      min-width: 0;
+    }
+
+    .award-gallery-main {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 220px;
+      background: #0B1220;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .award-gallery-main img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 62vh;
+      object-fit: contain;
+    }
+
+    .award-gallery-cap {
+      margin: 10px 2px 0;
+      min-height: 3.2em;
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--slate-600);
+    }
+
+    .award-gallery-thumbs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .award-gallery-thumbs .award-thumb {
+      aspect-ratio: 4 / 3;
+      cursor: pointer;
+    }
+
+    .award-gallery-thumbs .award-thumb.is-active {
+      border-color: var(--emerald);
+    }
+
+    .award-modal-body .doc-modal-text h3 {
+      margin-top: 8px;
+    }
+
+    @media (max-width: 1024px) {
+      .news-card--award {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        gap: 22px;
+      }
+      .award-modal-body {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        gap: 22px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .news-card--award {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .award-modal-body {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+      .award-gallery-main {
+        min-height: 0;
+      }
+      .award-gallery-main img {
+        max-height: 52vh;
+      }
+      .award-gallery-thumbs .award-thumb {
+        aspect-ratio: 1 / 1;
+      }
+    }
   </style>
 </head>
 <body>
@@ -2481,6 +2657,45 @@
       </div>
 
       <div class="news-grid">
+        <!-- Featured News: 제10회 강원 수출인의 날 특별상 수상 (2026.12.18) -->
+        <article id="award-2026" class="news-card news-card--featured news-card--award">
+          <div class="award-media">
+            <button type="button" class="news-feature-media award-hero" data-award-open data-award-slide="0" aria-label="제10회 강원 수출인의 날 시상식 현장 사진 크게 보기">
+              <img src="assets/images/gangwon-exporters-day-2026-stage.jpg" alt="제63회 무역의 날 기념 제10회 강원 수출인의 날 시상식 무대에서 수상 기업들이 기념사진을 촬영하고 있다" width="1600" height="655" decoding="async">
+              <span class="news-feature-zoom">현장 사진 보기</span>
+            </button>
+            <div class="award-thumbs" aria-label="수상 현장 사진 더 보기">
+              <button type="button" class="award-thumb award-thumb--wide" data-award-open data-award-slide="1" aria-label="시상식 무대 원경 사진 보기">
+                <img src="assets/images/gangwon-exporters-day-2026-stage-wide-thumb.jpg" alt="제10회 강원 수출인의 날 시상식 무대 원경" width="640" height="262" loading="lazy" decoding="async">
+              </button>
+              <button type="button" class="award-thumb award-thumb--list" data-award-open data-award-slide="2" aria-label="강원 수출 대상 포상 명단 보기">
+                <img src="assets/images/gangwon-exporters-day-2026-award-list-thumb.jpg" alt="제10회 강원 수출인의 날 강원 수출 대상 포상 명단 — 연번 11 특별상 ㈜한결바이오팜" width="480" height="368" loading="lazy" decoding="async">
+              </button>
+              <button type="button" class="award-thumb award-thumb--poster" data-award-open data-award-slide="3" aria-label="제10회 강원 수출인의 날 행사 안내 보기">
+                <img src="assets/images/gangwon-exporters-day-2026-poster-thumb.jpg" alt="제10회 강원 수출인의 날 행사 안내 — 2026.12.18(금) 14:00, 춘천 스카이컨벤션 3F 세인트홀" width="320" height="467" loading="lazy" decoding="async">
+              </button>
+            </div>
+          </div>
+          <div class="news-feature-body">
+            <div class="news-badge news-badge--award">특별상 수상 · 강원 수출 대상</div>
+            <div class="news-date">2026.12.18 • 수상 / 수출</div>
+            <h4 class="news-title">제10회 강원 수출인의 날 특별상 수상</h4>
+            <p class="news-excerpt">
+              농업회사법인 ㈜한결바이오팜이 제63회 무역의 날 기념 &lsquo;제10회 강원 수출인의 날&rsquo; 시상식에서 &lsquo;강원 수출 대상&rsquo; 특별상을 수상했습니다. 강원특별자치도와 한국무역협회 강원지역본부가 함께 마련한 이날 행사에는 한 해 동안 해외 시장 개척과 수출 확대에 성과를 거둔 강원 기업들이 참석했습니다.
+            </p>
+            <dl class="award-info">
+              <div><dt>행사</dt><dd>제63회 무역의 날 기념 제10회 강원 수출인의 날</dd></div>
+              <div><dt>일시</dt><dd>2026.12.18(금) 14:00</dd></div>
+              <div><dt>장소</dt><dd>춘천 스카이컨벤션 3F 세인트홀</dd></div>
+              <div><dt>주최</dt><dd>강원특별자치도 · 한국무역협회 강원지역본부</dd></div>
+            </dl>
+            <div class="news-actions">
+              <button type="button" class="news-link-button" data-award-open data-award-slide="0">현장 사진·포상 명단 보기 ➔</button>
+              <span class="news-source">출처: 한결바이오팜 · 2026.12.18</span>
+            </div>
+          </div>
+        </article>
+
         <!-- News 0: 춘천시장 축전 (수출 수상 축하) -->
         <article class="news-card news-card--featured">
           <button type="button" class="news-feature-media" data-congratulation-open aria-label="춘천시장 축전 원문 크게 보기">
@@ -2928,6 +3143,133 @@
         menu.style.boxShadow = '0 10px 15px rgba(0,0,0,0.1)';
       }
     }
+  </script>
+
+  <!-- 제10회 강원 수출인의 날 특별상 수상 — 현장 사진 갤러리·상세 모달 -->
+  <div id="awardModal" class="doc-modal" role="dialog" aria-modal="true" aria-labelledby="awardModalTitle" hidden>
+    <button type="button" class="doc-modal-close" data-award-close aria-label="수상 소식 닫기">&#10005;</button>
+    <div class="doc-modal-inner">
+      <div class="doc-modal-body award-modal-body">
+        <div class="award-gallery">
+          <div class="award-gallery-main">
+            <img id="awardGalleryImage" src="assets/images/gangwon-exporters-day-2026-stage.jpg" alt="제63회 무역의 날 기념 제10회 강원 수출인의 날 시상식 무대에서 수상 기업들이 기념사진을 촬영하고 있다" width="1600" height="655" decoding="async">
+          </div>
+          <p class="award-gallery-cap" id="awardGalleryCaption">제63회 무역의 날 기념 제10회 강원 수출인의 날 시상식 무대에서 수상 기업들이 기념사진을 촬영하고 있습니다. (2026.12.18, 춘천 스카이컨벤션 3F 세인트홀)</p>
+          <div class="award-gallery-thumbs" role="group" aria-label="수상 현장 사진 선택">
+            <button type="button" class="award-thumb is-active" data-award-slide="0"
+              data-full="assets/images/gangwon-exporters-day-2026-stage.jpg"
+              data-alt="제63회 무역의 날 기념 제10회 강원 수출인의 날 시상식 무대에서 수상 기업들이 기념사진을 촬영하고 있다"
+              data-caption="제63회 무역의 날 기념 제10회 강원 수출인의 날 시상식 무대에서 수상 기업들이 기념사진을 촬영하고 있습니다. (2026.12.18, 춘천 스카이컨벤션 3F 세인트홀)"
+              aria-label="시상식 무대 기념사진 보기" aria-pressed="true">
+              <img src="assets/images/gangwon-exporters-day-2026-stage-thumb.jpg" alt="" width="640" height="262" loading="lazy" decoding="async">
+            </button>
+            <button type="button" class="award-thumb" data-award-slide="1"
+              data-full="assets/images/gangwon-exporters-day-2026-stage-wide.jpg"
+              data-alt="제10회 강원 수출인의 날 시상식 무대 원경 — 수상 기업들이 무대에서 기념사진을 촬영하고 있다"
+              data-caption="같은 시상식 현장을 넓게 담은 원경 사진입니다. 무대 화면에 &lsquo;제10회 강원 수출인의 날&rsquo; 행사 안내가 함께 보입니다."
+              aria-label="시상식 무대 원경 사진 보기" aria-pressed="false">
+              <img src="assets/images/gangwon-exporters-day-2026-stage-wide-thumb.jpg" alt="" width="640" height="262" loading="lazy" decoding="async">
+            </button>
+            <button type="button" class="award-thumb" data-award-slide="2"
+              data-full="assets/images/gangwon-exporters-day-2026-award-list.jpg"
+              data-alt="제10회 강원 수출인의 날 강원 수출 대상 포상 명단 — 연번 11 특별상 ㈜한결바이오팜"
+              data-caption="&lsquo;제10회 강원 수출인의 날 강원 수출 대상&rsquo; 포상 명단입니다. 연번 11 특별상 부문에 ㈜한결바이오팜이 이름을 올렸습니다."
+              aria-label="강원 수출 대상 포상 명단 보기" aria-pressed="false">
+              <img src="assets/images/gangwon-exporters-day-2026-award-list-thumb.jpg" alt="" width="480" height="368" loading="lazy" decoding="async">
+            </button>
+            <button type="button" class="award-thumb" data-award-slide="3"
+              data-full="assets/images/gangwon-exporters-day-2026-poster.jpg"
+              data-alt="제10회 강원 수출인의 날 행사 안내 — 2026.12.18(금) 14:00, 춘천 스카이컨벤션 3F 세인트홀"
+              data-caption="제10회 강원 수출인의 날 행사 안내 이미지입니다. 2026.12.18(금) 14:00, 춘천 스카이컨벤션 3F 세인트홀에서 열렸습니다."
+              aria-label="제10회 강원 수출인의 날 행사 안내 보기" aria-pressed="false">
+              <img src="assets/images/gangwon-exporters-day-2026-poster-thumb.jpg" alt="" width="320" height="467" loading="lazy" decoding="async">
+            </button>
+          </div>
+        </div>
+        <div class="doc-modal-text">
+          <span class="section-tag">AWARD &middot; GANGWON EXPORTERS&rsquo; DAY</span>
+          <h3 id="awardModalTitle">제10회 강원 수출인의 날 특별상 수상</h3>
+          <p class="doc-modal-meta">제63회 무역의 날 기념 제10회 강원 수출인의 날 &middot; 2026.12.18 14:00 &middot; 춘천 스카이컨벤션 3F 세인트홀</p>
+          <div class="doc-modal-copy">
+            <p>농업회사법인 ㈜한결바이오팜이 2026년 12월 18일(금) 오후 2시, 춘천 스카이컨벤션 3F 세인트홀에서 열린 제63회 무역의 날 기념 &lsquo;제10회 강원 수출인의 날&rsquo; 시상식에서 &lsquo;강원 수출 대상&rsquo; 특별상을 수상했습니다.</p>
+            <p>이날 행사는 강원특별자치도와 한국무역협회 강원지역본부가 함께 마련한 자리로, 한 해 동안 해외 시장 개척과 수출 확대에 뚜렷한 성과를 거둔 강원 기업들을 격려했습니다. &lsquo;강원 수출 대상&rsquo;에는 대상 1개사를 비롯해 우수상 5개사, 특별상 5개사가 선정되었으며, ㈜한결바이오팜은 특별상 부문(포상 명단 연번 11) 수상 기업으로 이름을 올렸습니다.</p>
+            <p>한결바이오팜은 영하 30℃의 혹한을 견디는 국내 개발 강내한성 양파 종자를 기반으로 6차산업 로컬푸드테크 사업을 전개하고 있으며, 키르기스스탄(402kg&middot;15만 200달러)과 폴란드(1만 4,000달러) 종자 수출을 비롯해 강원 지역 계약재배 농가와 함께 성장해 왔습니다.</p>
+            <p>한결바이오팜은 앞으로도 강원 농업의 수출 경쟁력을 높이고 지역 농가와 함께하는 지속가능한 성장을 이어 가겠습니다.</p>
+          </div>
+          <p class="doc-modal-sign">2026년 12월 18일<br>농업회사법인 ㈜한결바이오팜</p>
+          <p class="doc-modal-actions"><button type="button" class="news-link-button" data-award-close>닫기</button></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 강원 수출인의 날 특별상 수상 — 현장 사진 갤러리·상세 모달
+    (function () {
+      var modal = document.getElementById('awardModal');
+      if (!modal) return;
+      var mainImg = document.getElementById('awardGalleryImage');
+      var caption = document.getElementById('awardGalleryCaption');
+      var thumbs = Array.prototype.slice.call(modal.querySelectorAll('[data-award-slide]'));
+      var lastTrigger = null;
+
+      function show(slide) {
+        var target = null;
+        thumbs.forEach(function (t) {
+          if (t.getAttribute('data-award-slide') === String(slide)) target = t;
+        });
+        if (!target) target = thumbs[0];
+        if (!target || !mainImg) return;
+        mainImg.src = target.getAttribute('data-full');
+        mainImg.alt = target.getAttribute('data-alt') || '';
+        if (caption) caption.textContent = target.getAttribute('data-caption') || '';
+        thumbs.forEach(function (t) {
+          var on = t === target;
+          t.classList.toggle('is-active', on);
+          t.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+      }
+
+      function openModal(trigger, slide) {
+        lastTrigger = trigger || null;
+        show(slide || 0);
+        modal.hidden = false;
+        document.body.classList.add('doc-modal-open');
+        var closeBtn = modal.querySelector('.doc-modal-close');
+        if (closeBtn) closeBtn.focus();
+      }
+
+      function closeModalAward() {
+        modal.hidden = true;
+        document.body.classList.remove('doc-modal-open');
+        if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
+      }
+
+      document.querySelectorAll('[data-award-open]').forEach(function (el) {
+        el.addEventListener('click', function (e) {
+          e.preventDefault();
+          openModal(el, el.getAttribute('data-award-slide') || 0);
+        });
+      });
+
+      thumbs.forEach(function (t) {
+        t.addEventListener('click', function () {
+          show(t.getAttribute('data-award-slide'));
+        });
+      });
+
+      modal.querySelectorAll('[data-award-close]').forEach(function (el) {
+        el.addEventListener('click', closeModalAward);
+      });
+
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeModalAward();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !modal.hidden) closeModalAward();
+      });
+    })();
   </script>
 
   <!-- 축전(祝電) 원문 확대 모달 -->

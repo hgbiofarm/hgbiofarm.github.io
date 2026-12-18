@@ -2116,7 +2116,7 @@
 
     .award-thumbs {
       display: grid;
-      grid-template-columns: 2.443fr 1.303fr 0.686fr;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
     }
 
@@ -2124,6 +2124,7 @@
       display: block;
       width: 100%;
       padding: 0;
+      aspect-ratio: 4 / 3;
       border: 2px solid transparent;
       border-radius: 9px;
       background: var(--slate-100);
@@ -2141,12 +2142,7 @@
       object-position: center;
     }
 
-    .award-thumb--wide { aspect-ratio: 1600 / 655; }
-    .award-thumb--list { aspect-ratio: 1200 / 921; }
-    .award-thumb--poster { aspect-ratio: 900 / 1312; }
-
-    .award-thumb--poster img,
-    .award-thumb:last-child img {
+    .award-thumb--poster img {
       object-position: top center;
     }
 
@@ -2272,8 +2268,11 @@
       .award-gallery-main img {
         max-height: 52vh;
       }
+      .award-gallery-thumbs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
       .award-gallery-thumbs .award-thumb {
-        aspect-ratio: 1 / 1;
+        aspect-ratio: 4 / 3;
       }
     }
   </style>
@@ -2796,16 +2795,16 @@
         <!-- Featured News: Special Award at the 10th Gangwon Exporters' Day (2026.12.18) -->
         <article id="award-2026" class="news-card news-card--featured news-card--award">
           <div class="award-media">
-            <button type="button" class="news-feature-media award-hero" data-award-open data-award-slide="0" aria-label="View the award ceremony photos from the 10th Gangwon Exporters' Day">
-              <img src="../assets/images/gangwon-exporters-day-2026-stage.jpg" alt="Award recipients pose for a commemorative photo on stage at the 10th Gangwon Exporters' Day ceremony" width="1600" height="655" decoding="async">
-              <span class="news-feature-zoom">View photos</span>
+            <button type="button" class="news-feature-media award-hero" data-award-open data-award-slide="0" aria-label="View the Hangyeol Biofarm award commemorative photo">
+              <img src="../assets/images/gangwon-exporters-day-2026-team-hero.jpg" alt="Hangyeol Biofarm employees pose for a commemorative photo with the Special Award trophy and bouquet on stage at the 10th Gangwon Exporters' Day ceremony" width="1600" height="900" decoding="async">
+              <span class="news-feature-zoom">View award photo</span>
             </button>
             <div class="award-thumbs" aria-label="More award ceremony photos">
-              <button type="button" class="award-thumb award-thumb--wide" data-award-open data-award-slide="1" aria-label="View the wide stage photo">
-                <img src="../assets/images/gangwon-exporters-day-2026-stage-wide-thumb.jpg" alt="Wide view of the 10th Gangwon Exporters' Day award stage" width="640" height="262" loading="lazy" decoding="async">
+              <button type="button" class="award-thumb" data-award-open data-award-slide="1" aria-label="View the solo award commemorative photo">
+                <img src="../assets/images/gangwon-exporters-day-2026-solo-thumb.jpg" alt="A Hangyeol Biofarm award recipient poses with the Special Award trophy and bouquet on stage" width="640" height="480" loading="lazy" decoding="async">
               </button>
-              <button type="button" class="award-thumb award-thumb--list" data-award-open data-award-slide="2" aria-label="View the awards list">
-                <img src="../assets/images/gangwon-exporters-day-2026-award-list-thumb.jpg" alt="Awards list of the 10th Gangwon Exporters' Day Gangwon Export Grand Prize &mdash; No. 11 Special Award, Hangyeol Biofarm Co., Ltd." width="480" height="368" loading="lazy" decoding="async">
+              <button type="button" class="award-thumb" data-award-open data-award-slide="2" aria-label="View the stage commemorative photo">
+                <img src="../assets/images/gangwon-exporters-day-2026-stage-thumb.jpg" alt="Award recipients hold their trophies for a commemorative photo on stage at the 10th Gangwon Exporters' Day ceremony" width="640" height="516" loading="lazy" decoding="async">
               </button>
               <button type="button" class="award-thumb award-thumb--poster" data-award-open data-award-slide="3" aria-label="View the event poster">
                 <img src="../assets/images/gangwon-exporters-day-2026-poster-thumb.jpg" alt="Event poster of the 10th Gangwon Exporters' Day &mdash; December 18, 2026 (Fri) 14:00, Saint Hall, 3F, Chuncheon Sky Convention" width="320" height="467" loading="lazy" decoding="async">
@@ -2830,7 +2829,7 @@
               <div><dt>Host</dt><dd>Gangwon State &middot; KITA Gangwon Regional Headquarters</dd></div>
             </dl>
             <div class="news-actions">
-              <button type="button" class="news-link-button" data-award-open data-award-slide="0">View photos and awards list &rarr;</button>
+              <button type="button" class="news-link-button" data-award-open data-award-slide="0">View award photos &rarr;</button>
               <span class="news-source">Source: Hangyeol Biofarm &middot; 2026.12.18</span>
             </div>
           </div>
@@ -3186,32 +3185,32 @@
       <div class="doc-modal-body award-modal-body">
         <div class="award-gallery">
           <div class="award-gallery-main">
-            <img id="awardGalleryImage" src="../assets/images/gangwon-exporters-day-2026-stage.jpg" alt="Award recipients pose for a commemorative photo on stage at the 10th Gangwon Exporters' Day ceremony" width="1600" height="655" decoding="async">
+            <img id="awardGalleryImage" src="../assets/images/gangwon-exporters-day-2026-team.jpg" alt="Hangyeol Biofarm employees pose for a commemorative photo with the Special Award trophy and bouquet on stage at the 10th Gangwon Exporters' Day ceremony" width="1600" height="1200" decoding="async">
           </div>
-          <p class="award-gallery-cap" id="awardGalleryCaption">Award recipients pose for a commemorative photo on stage at the 10th Gangwon Exporters' Day ceremony, held on December 18, 2026 at the Saint Hall (3F), Chuncheon Sky Convention.</p>
+          <p class="award-gallery-cap" id="awardGalleryCaption">Hangyeol Biofarm employees pose for a commemorative photo on stage at the 10th Gangwon Exporters' Day ceremony, held on December 18, 2026 at the Saint Hall (3F), Chuncheon Sky Convention.</p>
           <div class="award-gallery-thumbs" role="group" aria-label="Choose an award ceremony photo">
             <button type="button" class="award-thumb is-active" data-award-slide="0"
-              data-full="../assets/images/gangwon-exporters-day-2026-stage.jpg"
-              data-alt="Award recipients pose for a commemorative photo on stage at the 10th Gangwon Exporters' Day ceremony"
-              data-caption="Award recipients pose for a commemorative photo on stage at the 10th Gangwon Exporters' Day ceremony, held on December 18, 2026 at the Saint Hall (3F), Chuncheon Sky Convention."
-              aria-label="View the stage commemorative photo" aria-pressed="true">
-              <img src="../assets/images/gangwon-exporters-day-2026-stage-thumb.jpg" alt="" width="640" height="262" loading="lazy" decoding="async">
+              data-full="../assets/images/gangwon-exporters-day-2026-team.jpg"
+              data-alt="Hangyeol Biofarm employees pose for a commemorative photo with the Special Award trophy and bouquet on stage at the 10th Gangwon Exporters' Day ceremony"
+              data-caption="Hangyeol Biofarm employees pose for a commemorative photo on stage at the 10th Gangwon Exporters' Day ceremony, held on December 18, 2026 at the Saint Hall (3F), Chuncheon Sky Convention."
+              aria-label="View the Hangyeol Biofarm group commemorative photo" aria-pressed="true">
+              <img src="../assets/images/gangwon-exporters-day-2026-team-thumb.jpg" alt="" width="640" height="480" loading="lazy" decoding="async">
             </button>
             <button type="button" class="award-thumb" data-award-slide="1"
-              data-full="../assets/images/gangwon-exporters-day-2026-stage-wide.jpg"
-              data-alt="Wide view of the 10th Gangwon Exporters' Day award stage"
-              data-caption="A wider view of the same award ceremony on stage, with the event banner for the 10th Gangwon Exporters' Day behind the recipients."
-              aria-label="View the wide stage photo" aria-pressed="false">
-              <img src="../assets/images/gangwon-exporters-day-2026-stage-wide-thumb.jpg" alt="" width="640" height="262" loading="lazy" decoding="async">
+              data-full="../assets/images/gangwon-exporters-day-2026-solo.jpg"
+              data-alt="A Hangyeol Biofarm award recipient poses with the Special Award trophy and bouquet on stage at the 10th Gangwon Exporters' Day ceremony"
+              data-caption="A Hangyeol Biofarm award recipient poses with the Special Award trophy and bouquet on stage at the 10th Gangwon Exporters' Day ceremony, held on December 18, 2026 at the Saint Hall (3F), Chuncheon Sky Convention."
+              aria-label="View the solo award commemorative photo" aria-pressed="false">
+              <img src="../assets/images/gangwon-exporters-day-2026-solo-thumb.jpg" alt="" width="640" height="480" loading="lazy" decoding="async">
             </button>
             <button type="button" class="award-thumb" data-award-slide="2"
-              data-full="../assets/images/gangwon-exporters-day-2026-award-list.jpg"
-              data-alt="Awards list of the 10th Gangwon Exporters' Day Gangwon Export Grand Prize &mdash; No. 11 Special Award, Hangyeol Biofarm Co., Ltd."
-              data-caption="The awards list of the 10th Gangwon Exporters' Day Gangwon Export Grand Prize. Hangyeol Biofarm appears at No. 11 in the Special Award category."
-              aria-label="View the awards list" aria-pressed="false">
-              <img src="../assets/images/gangwon-exporters-day-2026-award-list-thumb.jpg" alt="" width="480" height="368" loading="lazy" decoding="async">
+              data-full="../assets/images/gangwon-exporters-day-2026-stage.jpg"
+              data-alt="Award recipients hold their trophies for a commemorative photo on stage at the 10th Gangwon Exporters' Day ceremony"
+              data-caption="Award recipients hold their trophies for a commemorative photo on stage at the 10th Gangwon Exporters' Day ceremony, held on December 18, 2026 at the Saint Hall (3F), Chuncheon Sky Convention."
+              aria-label="View the stage commemorative photo" aria-pressed="false">
+              <img src="../assets/images/gangwon-exporters-day-2026-stage-thumb.jpg" alt="" width="640" height="516" loading="lazy" decoding="async">
             </button>
-            <button type="button" class="award-thumb" data-award-slide="3"
+            <button type="button" class="award-thumb award-thumb--poster" data-award-slide="3"
               data-full="../assets/images/gangwon-exporters-day-2026-poster.jpg"
               data-alt="Event poster of the 10th Gangwon Exporters' Day &mdash; December 18, 2026 (Fri) 14:00, Saint Hall, 3F, Chuncheon Sky Convention"
               data-caption="The event poster for the 10th Gangwon Exporters' Day: December 18, 2026 (Fri) 14:00, Saint Hall, 3F, Chuncheon Sky Convention."
@@ -3226,7 +3225,7 @@
           <p class="doc-modal-meta">10th Gangwon Exporters' Day marking the 63rd Trade Day &middot; December 18, 2026, 14:00 &middot; Saint Hall, 3F, Chuncheon Sky Convention</p>
           <div class="doc-modal-copy">
             <p>Hangyeol Biofarm Co., Ltd., an agricultural corporation, received the Special Award in the Gangwon Export Grand Prize category at the 10th Gangwon Exporters' Day, held on December 18, 2026 at 14:00 at the Saint Hall (3F), Chuncheon Sky Convention, to mark the 63rd Trade Day.</p>
-            <p>The ceremony was organized by Gangwon State and the Korea International Trade Association (KITA) Gangwon Regional Headquarters to honor Gangwon companies that achieved notable results in developing overseas markets and expanding exports during the year. The Gangwon Export Grand Prize named one Grand Prize winner, five Excellence Award winners and five Special Award winners; Hangyeol Biofarm appears at No. 11 on the awards list as a Special Award recipient.</p>
+            <p>The ceremony was organized by Gangwon State and the Korea International Trade Association (KITA) Gangwon Regional Headquarters to honor Gangwon companies that achieved notable results in developing overseas markets and expanding exports during the year. Hangyeol Biofarm was honored as a Special Award recipient in the Gangwon Export Grand Prize.</p>
             <p>Hangyeol Biofarm develops its sixth-industry local food-tech business based on Korean winter-hardy onion seed that withstands -30&deg;C, and has grown together with contract-farming households in Gangwon, including seed exports to Kyrgyzstan (402 kg, USD 150,200) and Poland (USD 14,000).</p>
             <p>Hangyeol Biofarm will continue working to strengthen the export competitiveness of Gangwon agriculture and to grow sustainably together with local farms.</p>
           </div>

@@ -2071,6 +2071,124 @@
       margin: 0;
     }
 
+    /* 수상 소식 — 언론 보도 링크 */
+    .award-press {
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+    }
+
+    .award-press-label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--slate-600);
+    }
+
+    .award-press-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 8px;
+    }
+
+    .award-press-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #059669;
+      text-decoration: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .award-press-chip:hover {
+      background: #ECFDF5;
+      border-color: var(--emerald);
+      color: #047857;
+      text-decoration: none;
+    }
+
+    .award-press-chip:focus-visible {
+      outline: 2px solid var(--emerald);
+      outline-offset: 2px;
+    }
+
+    .award-press--modal {
+      margin-top: 16px;
+    }
+
+    .award-press-list {
+      display: grid;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .award-press-list a {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: baseline;
+      gap: 8px;
+      padding: 8px 10px;
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      text-decoration: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .award-press-list a:hover {
+      background: #ECFDF5;
+      border-color: var(--emerald);
+      text-decoration: none;
+    }
+
+    .award-press-list a:focus-visible {
+      outline: 2px solid var(--emerald);
+      outline-offset: 2px;
+    }
+
+    .award-press-outlet {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #047857;
+      white-space: nowrap;
+    }
+
+    .award-press-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--slate-700);
+    }
+
+    .award-press-arrow {
+      font-size: 11px;
+      line-height: 1.5;
+      color: #059669;
+    }
+
+    @media (max-width: 480px) {
+      .award-press-list a {
+        grid-template-columns: minmax(0, 1fr) auto;
+      }
+      .award-press-outlet {
+        grid-column: 1 / -1;
+        white-space: normal;
+      }
+    }
+
     /* 수상 소식 상세 모달 (사진 갤러리) */
     .award-modal-body {
       grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
@@ -2699,6 +2817,14 @@
               <button type="button" class="news-link-button" data-award-open data-award-slide="0">수상 현장 사진 보기 ➔</button>
               <span class="news-source">출처: 한결바이오팜 · 2026.12.18</span>
             </div>
+            <div class="award-press" aria-label="언론 보도 기사 링크">
+              <span class="award-press-label">언론 보도</span>
+              <div class="award-press-links">
+                <a href="https://www.mk.co.kr/news/society/12237871" target="_blank" rel="noopener noreferrer" class="award-press-chip">매일경제 기사 <span aria-hidden="true">➔</span></a>
+                <a href="https://biz.heraldcorp.com/article/10974291" target="_blank" rel="noopener noreferrer" class="award-press-chip">헤럴드경제 기사 <span aria-hidden="true">➔</span></a>
+                <a href="https://www.pointdaily.co.kr/news/articleView.html?idxno=330621" target="_blank" rel="noopener noreferrer" class="award-press-chip">포인트데일리 기사 <span aria-hidden="true">➔</span></a>
+              </div>
+            </div>
           </div>
         </article>
 
@@ -3208,6 +3334,32 @@
             <p>이날 행사는 강원특별자치도와 한국무역협회 강원지역본부가 함께 마련한 자리로, 한 해 동안 해외 시장 개척과 수출 확대에 뚜렷한 성과를 거둔 강원 기업들을 격려했습니다. ㈜한결바이오팜은 &lsquo;강원 수출 대상&rsquo; 특별상 부문 수상 기업으로 이름을 올렸습니다.</p>
             <p>한결바이오팜은 영하 30℃의 혹한을 견디는 국내 개발 강내한성 양파 종자를 기반으로 6차산업 로컬푸드테크 사업을 전개하고 있으며, 키르기스스탄(402kg&middot;15만 200달러)과 폴란드(1만 4,000달러) 종자 수출을 비롯해 강원 지역 계약재배 농가와 함께 성장해 왔습니다.</p>
             <p>한결바이오팜은 앞으로도 강원 농업의 수출 경쟁력을 높이고 지역 농가와 함께하는 지속가능한 성장을 이어 가겠습니다.</p>
+          </div>
+          <div class="award-press award-press--modal">
+            <span class="award-press-label">언론 보도 · 관련 기사</span>
+            <ul class="award-press-list">
+              <li>
+                <a href="https://www.mk.co.kr/news/society/12237871" target="_blank" rel="noopener noreferrer">
+                  <span class="award-press-outlet">매일경제</span>
+                  <span class="award-press-title">강원 수출 이끈 기업 한자리에… 수출인의 날 기념식</span>
+                  <span class="award-press-arrow" aria-hidden="true">➔</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://biz.heraldcorp.com/article/10974291" target="_blank" rel="noopener noreferrer">
+                  <span class="award-press-outlet">헤럴드경제</span>
+                  <span class="award-press-title">강원 수출 빛낸 사람들 면면..서린컴퍼니 대상에 훈장, 삼양식품 10억불탑 등</span>
+                  <span class="award-press-arrow" aria-hidden="true">➔</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.pointdaily.co.kr/news/articleView.html?idxno=330621" target="_blank" rel="noopener noreferrer">
+                  <span class="award-press-outlet">포인트데일리</span>
+                  <span class="award-press-title">강원도, 제10회 수출인의 날 개최… 서린컴퍼니 대상 수상</span>
+                  <span class="award-press-arrow" aria-hidden="true">➔</span>
+                </a>
+              </li>
+            </ul>
           </div>
           <p class="doc-modal-sign">2026년 12월 18일<br>농업회사법인 ㈜한결바이오팜</p>
           <p class="doc-modal-actions"><button type="button" class="news-link-button" data-award-close>닫기</button></p>

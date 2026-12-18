@@ -2116,7 +2116,7 @@
 
     .award-thumbs {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 8px;
     }
 
@@ -2224,7 +2224,7 @@
 
     .award-gallery-thumbs {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 8px;
       margin-top: 10px;
     }
@@ -2269,7 +2269,7 @@
         max-height: 52vh;
       }
       .award-gallery-thumbs {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
       .award-gallery-thumbs .award-thumb {
         aspect-ratio: 4 / 3;
@@ -2806,7 +2806,10 @@
               <button type="button" class="award-thumb" data-award-open data-award-slide="2" aria-label="View the stage commemorative photo">
                 <img src="../assets/images/gangwon-exporters-day-2026-stage-thumb.jpg" alt="Award recipients hold their trophies for a commemorative photo on stage at the 10th Gangwon Exporters' Day ceremony" width="640" height="516" loading="lazy" decoding="async">
               </button>
-              <button type="button" class="award-thumb award-thumb--poster" data-award-open data-award-slide="3" aria-label="View the event poster">
+              <button type="button" class="award-thumb" data-award-open data-award-slide="3" aria-label="View the Gangwon Export Special Award plaque photo">
+                <img src="../assets/images/gangwon-exporters-day-2026-plaque-thumb.jpg" alt="Gangwon Export Special Award plaque &mdash; Hangyeol Biofarm Co., Ltd." width="640" height="659" loading="lazy" decoding="async">
+              </button>
+              <button type="button" class="award-thumb award-thumb--poster" data-award-open data-award-slide="4" aria-label="View the event poster">
                 <img src="../assets/images/gangwon-exporters-day-2026-poster-thumb.jpg" alt="Event poster of the 10th Gangwon Exporters' Day &mdash; December 18, 2026 (Fri) 14:00, Saint Hall, 3F, Chuncheon Sky Convention" width="320" height="467" loading="lazy" decoding="async">
               </button>
             </div>
@@ -3210,7 +3213,14 @@
               aria-label="View the stage commemorative photo" aria-pressed="false">
               <img src="../assets/images/gangwon-exporters-day-2026-stage-thumb.jpg" alt="" width="640" height="516" loading="lazy" decoding="async">
             </button>
-            <button type="button" class="award-thumb award-thumb--poster" data-award-slide="3"
+            <button type="button" class="award-thumb" data-award-slide="3"
+              data-full="../assets/images/gangwon-exporters-day-2026-plaque.jpg"
+              data-alt="Gangwon Export Special Award plaque &mdash; Hangyeol Biofarm Co., Ltd."
+              data-caption="The Gangwon Export Special Award plaque presented at the ceremony, engraved with &ldquo;Gangwon Export Special Award&rdquo; and &ldquo;Hangyeol Biofarm Co., Ltd.&rdquo;"
+              aria-label="View the Gangwon Export Special Award plaque" aria-pressed="false">
+              <img src="../assets/images/gangwon-exporters-day-2026-plaque-thumb.jpg" alt="" width="640" height="659" loading="lazy" decoding="async">
+            </button>
+            <button type="button" class="award-thumb award-thumb--poster" data-award-slide="4"
               data-full="../assets/images/gangwon-exporters-day-2026-poster.jpg"
               data-alt="Event poster of the 10th Gangwon Exporters' Day &mdash; December 18, 2026 (Fri) 14:00, Saint Hall, 3F, Chuncheon Sky Convention"
               data-caption="The event poster for the 10th Gangwon Exporters' Day: December 18, 2026 (Fri) 14:00, Saint Hall, 3F, Chuncheon Sky Convention."
